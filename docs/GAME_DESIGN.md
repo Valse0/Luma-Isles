@@ -254,7 +254,94 @@ Bu tablo bir içerik yol haritasıdır; ilk geliştirme hedefi değildir. Bölü
 
 Bu özellikler temel oyun döngüsü doğrulanmadan eklenmemelidir.
 
-## 13. Tasarım değişikliği ilkesi
+## 13. Monetizasyon kuralları
+
+Luma Isles, **ücretsiz indirilebilir (free-to-play), isteğe bağlı reklamlar ve kozmetik satın alımlar üzerine kurulu hibrit bir model** kullanacaktır. Monetizasyon, bulmaca tasarımını veya oyuncunun temel ilerlemesini zorlaştırmamalıdır.
+
+### 13.1 Temel ilkeler
+- Oyunun ana bulmaca içeriği ücretsiz oynanabilir olmalıdır.
+- Hiçbir bölüm, reklam izlemeye veya gerçek para harcamaya zorlayacak şekilde tasarlanmamalıdır.
+- Satın alımlar enerji üretimi, kablo kapasitesi, batarya gücü veya bölüm çözümünü kolaylaştıran avantajlar sağlamamalıdır.
+- Reklamlar aktif bulmaca çözme sırasında gösterilmemelidir.
+- Ödüllü reklamlar tamamen isteğe bağlı olmalı; reklam izlemeyen oyuncu da ana ilerlemeyi kullanabilmelidir.
+- Monetizasyon arayüzü açık, anlaşılır ve yanıltıcı olmayan biçimde sunulmalıdır.
+
+### 13.2 Ödüllü reklamlar (Rewarded Ads)
+Ödüllü reklamlar, reklam gelirinin ana biçimi olacaktır. Oyuncu reklam izlemeyi kendisi seçer ve reklam tamamlandığında önceden belirtilen ödülü alır.
+
+Kabul edilen kullanım alanları:
+- İsteğe bağlı ipucu veya bağlantı hatasını belirli ölçüde vurgulama.
+- Kozmetik para birimi kazanma.
+- Bölüm tamamlandıktan sonra ek kozmetik ödül kazanma.
+
+Kurallar:
+- Reklam izlemek zorunlu değildir.
+- Ödül, reklam başlamadan önce açıkça belirtilir.
+- Reklam, bölümün tek çözüm yolunu açan bir anahtar hâline getirilmez.
+- Ödüller bulmaca dengesini bozacak kalıcı güç avantajları sağlamaz.
+
+### 13.3 Geçiş reklamları (Interstitial Ads)
+Geçiş reklamları yalnızca doğal oyun aralarında kullanılabilir.
+- İlk 3 bölümde geçiş reklamı gösterilmez.
+- Sonrasında başlangıç hedefi, yaklaşık her 3–4 başarılı bölüm tamamlamasında en fazla bir reklam göstermektir.
+- Aktif oynanış, enerji simülasyonu veya başarısızlık ekranı sırasında reklam gösterilmez.
+- Reklam sıklığı oyuncu deneyimi ve kullanım verilerine göre azaltılabilir.
+- Reklam sıklığı, oyuncuyu ödeme yapmaya zorlamak amacıyla artırılmaz.
+
+### 13.4 Reklamları kaldırma satın alımı
+Tek seferlik **Reklamları Kaldır** satın alımı sunulabilir.
+- Satın alım, zorunlu geçiş reklamlarını kaldırır.
+- İsteğe bağlı ödüllü reklamlar kullanılmaya devam edebilir; oyuncu bunları izlemek zorunda değildir.
+- Satın alımın kapsamı mağaza ekranında açıkça belirtilir.
+- Fiyat, yayınlanacak mağazanın yerel fiyatlandırmasına göre belirlenir.
+
+### 13.5 Kozmetik mağazası
+Kozmetik ürünler yalnızca görsel değişiklik sağlar; oyun mekaniğine veya bölüm çözme gücüne etki etmez.
+
+Planlanan kategoriler:
+- Deniz feneri görünümleri.
+- Ada biyomları ve çevre temaları.
+- Gemi görünümleri.
+- Enerji akışı ve ışık efektleri.
+- Kablo görünümleri.
+
+Kozmetik içerikler doğrudan satın alınabilir veya oyun içi kozmetik para birimiyle açılabilir. Ücretsiz ilerlemeyle kazanılabilecek kozmetik seçenekler de bulunmalıdır.
+
+### 13.6 Ücretli içerik paketleri
+Oyuncu kitlesi ve temel oyunun başarısı doğrulandıktan sonra ek bölüm/biyom paketleri değerlendirilebilir.
+
+Örnek paket temaları:
+- Tropik Adalar
+- Buz Adaları
+- Volkanik Adalar
+- Antik Adalar
+
+Bu paketler yeni bulmacalar, ada görünümleri ve atmosferik içerikler sunabilir. Ana oyunun temel ilerlemesi ücretli paket satın alınmasına bağlanmamalıdır.
+
+### 13.7 Ertelenen monetizasyon özellikleri
+İlk oynanabilir sürümde reklam, ödeme veya mağaza entegrasyonu geliştirme önceliği değildir. Önce temel oyun döngüsü doğrulanacaktır.
+
+İlk sürüm sonrasına bırakılanlar:
+- Ödüllü ve geçiş reklamlarının entegrasyonu.
+- Reklamları kaldır satın alımı.
+- Kozmetik mağazası ve oyun içi kozmetik para birimi.
+- Ücretli bölüm/biyom paketleri.
+- Başlangıç veya promosyon paketleri.
+
+Abonelik modeli ilk sürüm için planlanmamaktadır.
+
+### 13.8 Monetizasyon başarı ölçütleri
+Yayın sonrasında aşağıdaki metrikler takip edilerek monetizasyonun oyuncu deneyimine etkisi değerlendirilir:
+- Günlük aktif kullanıcı (DAU).
+- D1, D7 ve D30 oyuncu geri dönüş oranları.
+- Kullanıcı başına günlük gelir (ARPDAU).
+- Ödüllü reklam teklifini kabul etme oranı.
+- Reklamları kaldır satın alım dönüşüm oranı.
+- Kozmetik satın alım dönüşüm oranı.
+
+Gelir optimizasyonu, oyuncu memnuniyeti ve uzun vadeli elde tutma oranının önüne geçmemelidir.
+
+## 14. Tasarım değişikliği ilkesi
 
 Bu belge, oyunun mevcut tasarım temelidir.
 
