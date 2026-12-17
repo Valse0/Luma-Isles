@@ -341,6 +341,96 @@ Yayın sonrasında aşağıdaki metrikler takip edilerek monetizasyonun oyuncu d
 
 Gelir optimizasyonu, oyuncu memnuniyeti ve uzun vadeli elde tutma oranının önüne geçmemelidir.
 
+### 13.9 Oyuncu segmentasyonu ve teklif stratejisi
+
+Monetizasyon herkese aynı yoğunlukta uygulanmamalıdır. Oyuncu segmentleri yalnızca oyun içi davranış ve satın alım geçmişi gibi gerekli ürün verileriyle belirlenir.
+
+| Segment | Uygulanacak yaklaşım |
+|---|---|
+| Yeni oyuncu | Öğretici ve ilk oturumlarda satış baskısı yok; reklam gösterimi ertelenir. |
+| Düzenli ücretsiz oyuncu | İsteğe bağlı ödüllü reklamlar ve erişilebilir kozmetik hedefleri. |
+| Reklamı sık kullanan oyuncu | Günlük ödül sınırları korunur; reklam sıklığı otomatik olarak artırılmaz. |
+| Satın alım yapan oyuncu | Satın alım sonrası zorunlu geçiş reklamları kapatılır; isteğe bağlı reklamlar açık kalabilir. |
+| Uzun süre dönmeyen oyuncu | Geri dönüşte yeni ada veya ücretsiz kozmetik ödül duyurusu; baskıcı bildirim yok. |
+
+Oyuncular ilk açılışta yüksek harcama potansiyeline göre etiketlenmemelidir. Segmentler zaman içinde gerçek davranışla oluşmalıdır.
+
+### 13.10 Oyun içi ekonomi ve teklif tasarımı
+
+- İlk sürümde ekonomi basit tutulur: ücretsiz oynanışla kazanılan kozmetik para birimi ve doğrudan satın alınabilen kozmetik ürünler.
+- Ödüllü reklamla kazanılan miktar günlük olarak sınırlandırılır.
+- Reklam ödülü, aynı değerdeki ücretli paketi gereksiz kılacak kadar yüksek belirlenmez.
+- Kozmetik ürünlerin doğrudan satın alma seçeneği korunur; oyuncu yalnızca rastgele ödül almak için ödeme yapmaya yönlendirilmez.
+- İlk satın alım teklifi, oyuncu oyunun değerini gördükten sonra ve tek seferlik, açık içerikli bir paket olarak sunulabilir.
+- Başlangıç paketi; örneğin bir özel deniz feneri görünümü, gemi görünümü ve makul miktarda kozmetik para birimi içerebilir.
+- Sahte indirim, yapay geri sayım, yanıltıcı kıtlık veya satın alma için baskı kullanılmaz.
+- Rastgele ücretli ganimet kutuları ve ödeme ile rastgele ödül kazanma sistemi planlanmamaktadır.
+
+### 13.11 Reklam yerleşimi ve frekans kontrolü
+
+- İlk oturumlarda oyuncuya oyunu öğrenmesi için reklamsız alan tanınır.
+- Ödüllü reklam teklifleri yalnızca ilgili ödülün anlamlı olduğu ekranlarda görünür.
+- Ödüllü reklam için ödül, süre ve kullanım sınırı önceden açıklanır.
+- Geçiş reklamları yalnızca bölüm sonucu gibi doğal duraklarda gösterilir.
+- Aynı oturumda art arda geçiş reklamı gösterilmez; oturum ve zaman bazlı frekans sınırı uygulanır.
+- Satın alım yapan kullanıcıya zorunlu geçiş reklamı gösterilmez.
+- Reklam yüklenmezse oyuncunun ilerlemesi veya ödül hakkı cezalandırılmaz.
+- Reklam kapatma, ses ve oyun kontrolleriyle karışmayacak şekilde yerleştirilir.
+
+### 13.12 Canlı operasyon (LiveOps) ve içerik takvimi
+
+Canlı operasyon özellikleri, oyunun temel içerik üretim kapasitesi kanıtlandıktan sonra devreye alınır.
+
+Önerilen aşamalar:
+1. **Günün Adası:** Her gün değişen, kısa ve bağımsız bir bulmaca.
+2. **Haftalık Enerji Görevi:** Birkaç bölümden oluşan, kozmetik ödüllü görev dizisi.
+3. **Sezonluk ada teması:** Sınırlı süreli görsel tema, gemi ve deniz feneri kozmetikleri.
+4. **Yeni biyom paketleri:** Tropik, buz, volkanik veya antik ada temalı ücretli içerikler.
+
+Etkinlikler kaçırıldığında oyuncunun temel ilerlemesi zarar görmemelidir. İlk aşamada günlük giriş serisi, enerji bekleme sistemi veya kaçırılan gün için ceza uygulanmaz. Düzenli içerik üretimi sürdürülemiyorsa sezon/battle pass sistemi başlatılmaz.
+
+### 13.13 Fiyatlandırma ve bölgesel uyarlama
+
+- Fiyatlar tek bir ABD doları değerinin tüm ülkelere doğrudan çevrilmesiyle belirlenmez.
+- Yayınlanan mağazanın desteklediği yerel fiyat katmanları kullanılır.
+- Peru ve diğer Latin Amerika pazarları dâhil olmak üzere ülke bazında dönüşüm ve gelir verileri ayrı incelenir.
+- İlk fiyatlar test başlangıç noktasıdır; kesin fiyatlar mağaza komisyonları, vergi, satın alma dönüşümü ve oyuncu geri bildirimleri görüldükten sonra belirlenir.
+- Fiyat testlerinde aynı anda yalnızca bir değişken değiştirilir.
+
+### 13.14 Ölçümleme ve A/B test planı
+
+İlk ölçümleme altyapısı, temel oyun ve reklam entegrasyonu geliştirilirken planlanır. Gereksiz kişisel veri toplanmaz.
+
+Takip edilecek olaylar:
+- Öğreticinin tamamlanması ve ilk bölümün bitirilmesi.
+- Bölüm başlangıcı, başarı ve başarısızlık.
+- Ödüllü reklam teklifinin gösterilmesi, kabul edilmesi ve tamamlanması.
+- Geçiş reklamının gösterilmesi.
+- Mağaza görüntüleme ve satın alma sonuçları.
+- Reklam kaldırma satın alımı.
+- Günlük/haftalık etkinliğe katılım.
+
+Test edilecek değişkenler:
+- Ödüllü reklamın yeri ve sunum metni.
+- Ödülün miktarı ve günlük sınırı.
+- Geçiş reklamı aralığı.
+- Kozmetik paket içeriği ve yerel fiyat katmanı.
+- İlk satın alım teklifinin gösterim zamanı.
+
+Her testte tek bir ana değişken değiştirilir. Sonuç yalnızca reklam geliriyle değerlendirilmez; D1/D7/D30 tutma, bölüm tamamlama, oturum süresi, ARPDAU, satın alma dönüşümü ve oyuncu şikâyetleri birlikte incelenir. Geliri artırırken oyuncu tutmayı anlamlı biçimde düşüren değişiklik kabul edilmez.
+
+### 13.15 Uygulama aşamaları
+
+| Aşama | Uygulanacak işler | Çıkış koşulu |
+|---|---|---|
+| A — Oynanış doğrulama | Reklam ve ödeme olmadan temel oyun döngüsünü test etme | İlk bölümlerin anlaşılır ve tekrar oynanabilir olması |
+| B — İlk monetizasyon | Ödüllü reklam, sınırlı geçiş reklamı, temel analitik | Reklamların oyunu bölmediğinin ve olayların doğru ölçüldüğünün doğrulanması |
+| C — Mağaza | Reklamları kaldır, birkaç kozmetik ürün ve isteğe bağlı başlangıç paketi | Satın alımların doğru teslim edilmesi ve geri yüklenebilmesi |
+| D — Tutundurma | Günün Adası ve haftalık görev | Düzenli içerik üretiminin sürdürülebilmesi |
+| E — Genişleme | Sezonluk temalar ve ücretli biyom/bölüm paketleri | Oyuncu talebi ve içerik üretim kapasitesinin doğrulanması |
+
+Bu aşamalar takvim tarihiyle değil, önceki aşamanın çıkış koşulları sağlandığında başlatılır.
+
 ## 14. Tasarım değişikliği ilkesi
 
 Bu belge, oyunun mevcut tasarım temelidir.
