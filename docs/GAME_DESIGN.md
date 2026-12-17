@@ -191,14 +191,52 @@ Bu tablo bir içerik yol haritasıdır; ilk geliştirme hedefi değildir. Bölü
 
 ## 10. Görsel ve işitsel yön
 
-### Görsel dil
+### 10.1 Genel sanat yönetimi
 
-- Küçük, izole adalar ve sakin okyanus.
-- Renkli, okunaklı voxel/low-poly çevre tasarımı.
-- Gündüz sıcak ve aydınlık; gece koyu mavi ve atmosferik.
-- Enerji akışı kablo üzerinde animasyon veya ışıkla gösterilir.
-- Batarya doluluğu ve cihaz çalışma durumu görsel olarak okunabilir.
-- Deniz feneri ışığı ve gemi geçişi bölüm başarısının ana görsel ödülüdür.
+Luma Isles'ın görsel dili, paylaşılan izometrik ada bulmacası referanslarındaki gibi stilize, geometrik, renkli ve okunaklı olacaktır. Hedef fotogerçekçilik veya Unreal Engine seviyesinde görsel karmaşıklık değildir. Hedef; mobil cihazlarda akıcı çalışan, kendine özgü kimliği olan, sade fakat özenli bir 3D sunumdur.
+
+### 10.2 Ada geometrisi ve biçimi
+
+- Adalar gerçek dünyadaki organik kıyı şekillerini taklit etmek zorunda değildir.
+- Ana arazi biçimi kare ve dikdörtgen platformlardan, basamaklı bloklardan ve farklı yüksekliklerdeki geometrik parçalardan oluşur.
+- Ada kenarlarında üst zemin ile alt toprak/taş katmanı görsel olarak ayırt edilebilir.
+- Ada silüetleri, platform sınırları ve oynanabilir ızgara kolay okunmalıdır.
+- Biyomlar yalnızca zemin rengini değiştirmemeli; bitki örtüsü, dekorasyon, arazi katmanları ve atmosfer bakımından da farklılaşmalıdır.
+- Geometrik biçim dili oyun alanını ve enerji parçalarının yerleşimini belirsizleştirmemelidir.
+
+### 10.3 Biyom yönü
+
+Aşağıdaki biyomlar görsel yön ve içerik hedefidir; nihai renk değerleri, bitki türleri ve dekorasyon ayrıntıları üretim sırasında Claude tarafından tasarlanabilir.
+
+| Biyom | Ana renk yönü | Görsel karakter |
+|---|---|---|
+| Tropikal | Sarı, altın ve canlı yeşil | Sıcak zemin, tropikal bitkiler ve aydınlık atmosfer |
+| Orman | Yeşil tonları | Yoğun ağaç kümeleri, çalılar ve daha kapalı bitki örtüsü |
+| Buzul | Buz mavisi, beyaz | Kar ve buz platformları, soğuk atmosfer |
+| Volkanik | Turuncu, kırmızı ve koyu taş | Lav vurguları, koyu arazi katmanları |
+| Antik | Kum, bej ve taş tonları | Harabeler ve eski yapı dekorasyonları |
+
+### 10.4 Üretim yaklaşımı ve teknik sınırlar
+
+- Hazır asset paketleri, hazır model koleksiyonları veya hazır çevre setleri temel üretim yöntemi olarak kullanılmayacaktır.
+- Ada geometrileri, çevre objeleri ve gerekli modeller procedural yöntemlerle veya Blender Python API kullanılarak özgün biçimde üretilebilir.
+- Blender, modelleme ve sahne üretimi için kullanılabilir; Godot oyunun çalışma zamanı ve etkileşim/simülasyon motorudur.
+- Su, enerji akışı, ışık, atmosfer ve benzeri efektler gerektiğinde özel shader ve animasyonlarla üretilecektir.
+- Üretilen modeller Godot'a uygun, mümkün olduğunca hafif format ve geometriyle aktarılmalıdır.
+- Mobil performans için poligon sayısı, materyal sayısı, gölge maliyeti, shader karmaşıklığı ve bellek kullanımı kontrol altında tutulmalıdır.
+- Görsel efektler oynanabilir alanı, enerji bağlantılarını veya dokunulabilir nesneleri gizlememelidir.
+
+### 10.5 Işık, renk ve atmosfer
+
+- Gündüz sahneleri aydınlık, sıcak ve renkli; gece sahneleri daha koyu, sakin ve atmosferik olmalıdır.
+- Deniz, ada ve gökyüzü arasında belirgin renk ayrımı bulunmalıdır.
+- Enerji hatları, batarya durumu ve aktif cihazlar kolay fark edilen görsel geri bildirim sağlamalıdır.
+- Deniz fenerinin ışığı ve geminin güvenli geçişi bölüm başarısının ana görsel ödülüdür.
+- Su hareketi, yumuşak ışık, gölge ve parıltı gibi efektler görsel kaliteyi desteklemeli; mobil cihazlarda gereksiz maliyet oluşturmamalıdır.
+
+### 10.6 Görsel kararların kapsamı
+
+Bu bölüm, sanat yönetiminin sabit yönünü ve sınırlarını tanımlar; her modelin, bitkinin, dekorasyonun, animasyonun, shader parametresinin veya arayüz ayrıntısının nihai tasarımı değildir. Bu ayrıntıları Claude, referans görselleri ve yukarıdaki kısıtları esas alarak geliştirme sırasında önerebilir ve tutarlı bir sistem hâline getirebilir. Yeni kararlar oyunun okunabilirliğini, temel oynanışını ve Android performansını korumalıdır.
 
 ### Ses
 
