@@ -12,6 +12,16 @@ The current source of truth for gameplay decisions is:
 
 - [Game Design Document](docs/GAME_DESIGN.md)
 
+Technical decisions, architecture and the milestone roadmap live in:
+
+- [Technical Plan](docs/TECH_PLAN.md)
+
+## Technology
+
+- **Engine:** Three.js + TypeScript + Vite
+- **Platforms:** Web (GitHub Pages / itch.io) and Android (Capacitor), from a single codebase
+- **Art:** procedural voxel/low-poly generated in code; hero models authored with Blender (Python) and exported as GLB. No third-party asset packs.
+
 ## Core pillars
 
 - **Build, then test:** construct the network during the day and validate it at night.

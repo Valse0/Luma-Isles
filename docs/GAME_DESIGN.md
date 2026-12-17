@@ -1,7 +1,7 @@
 # Luma Isles — Game Design Document
 
 **Document status:** Baseline design  
-**Version:** 1.0  
+**Version:** 1.1 (bkz. §15 Değişiklik kaydı)  
 **Project phase:** Pre-production  
 **Document language:** Turkish
 
@@ -22,7 +22,7 @@ Oyuncuya yalnızca kablo çizdiren bir oyun sunmak değil; enerji üretimi, depo
 | Alan | Karar |
 |---|---|
 | Tür | Puzzle / light strategy |
-| Ana platform | Android |
+| Platform | Android ve Web (tek kod tabanı) |
 | Görsel stil | Renkli voxel / low-poly |
 | Kamera | Sabit, yükseltilmiş izometrik üstten görünüm |
 | Kontrol | Dokunma, seçme, yerleştirme ve döndürme |
@@ -220,9 +220,9 @@ Aşağıdaki biyomlar görsel yön ve içerik hedefidir; nihai renk değerleri, 
 
 - Hazır asset paketleri, hazır model koleksiyonları veya hazır çevre setleri temel üretim yöntemi olarak kullanılmayacaktır.
 - Ada geometrileri, çevre objeleri ve gerekli modeller procedural yöntemlerle veya Blender Python API kullanılarak özgün biçimde üretilebilir.
-- Blender, modelleme ve sahne üretimi için kullanılabilir; Godot oyunun çalışma zamanı ve etkileşim/simülasyon motorudur.
+- Blender, modelleme ve sahne üretimi için kullanılabilir; Three.js (TypeScript) oyunun çalışma zamanı ve etkileşim/simülasyon motorudur. Teknik gerekçe ve mimari için bkz. [TECH_PLAN.md](TECH_PLAN.md).
 - Su, enerji akışı, ışık, atmosfer ve benzeri efektler gerektiğinde özel shader ve animasyonlarla üretilecektir.
-- Üretilen modeller Godot'a uygun, mümkün olduğunca hafif format ve geometriyle aktarılmalıdır.
+- Üretilen modeller Three.js'e uygun, mümkün olduğunca hafif format (GLB) ve geometriyle aktarılmalıdır.
 - Mobil performans için poligon sayısı, materyal sayısı, gölge maliyeti, shader karmaşıklığı ve bellek kullanımı kontrol altında tutulmalıdır.
 - Görsel efektler oynanabilir alanı, enerji bağlantılarını veya dokunulabilir nesneleri gizlememelidir.
 
@@ -478,6 +478,13 @@ Bu belge, oyunun mevcut tasarım temelidir.
 - Bir özellik eklenmeden önce ilk sürüm kapsamına gerçekten gerekli olup olmadığı değerlendirilir.
 - Sayısal denge testlerle değiştirilebilir; temel oyun kimliği ve karakter/kamera kısıtları açık karar olmadan değiştirilmez.
 - GDD'de planlanan ancak henüz prototipte doğrulanmayan özellikler, uygulanmış özellik gibi sunulmaz.
+
+## 15. Değişiklik kaydı
+
+| Sürüm | Tarih | Değişiklik |
+|---|---|---|
+| 1.1 | 2026-12-17 | Platform "Android" yerine "Android ve Web (tek kod tabanı)" oldu. Çalışma zamanı motoru Godot yerine Three.js (TypeScript) olarak değiştirildi; model aktarım formatı GLB. Oyun kuralları, kamera ve karakter kısıtları değişmedi. |
+| 1.0 | — | İlk tasarım tabanı. |
 
 ---
 
