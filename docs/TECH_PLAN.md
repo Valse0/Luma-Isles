@@ -55,7 +55,7 @@ src/
   ui/          DOM/CSS: hotbar, HUD, sonuç ekranı, hata açıklamaları
   input/       Pointer Events (dokunma öncelikli; masaüstünde fare aynı kodla)
   audio/       WebAudio prosedürel SFX ve müzik
-  i18n/        Metin tabloları (en baştan; ek diller sonradan eklenir)
+  i18n/        Anahtar tabanlı metin tabloları, 8 dil (bkz. §10); metin hiçbir zaman görsele gömülmez
   platform/    web / android soyutlaması: depolama, analitik, reklam, satın alma (ilk sürümde boş uygulamalar)
 tools/
   blender/     bpy betikleri → GLB
@@ -91,7 +91,7 @@ GDD §4–5 kuralları şu şekilde uygulanır. Ayrıntılar prototip testleriyl
 
 Diğer içerik:
 
-- **Arayüz ikonları:** elle yazılmış SVG; yazı tipi için ya sistem yazı tipi ya da gömülen açık lisanslı tek bir font.
+- **Arayüz ikonları:** elle yazılmış SVG; yazı tipi için gömülen, açık lisanslı tek bir Latin font (seçilen 8 dilin tüm aksanlı harflerini desteklemeli: ç ğ ı ş ñ ã é ü ß vb.). Yalnızca Latin alfabesi kullanıldığı için CJK/Arapça font paketi gerekmez; indirme boyutu küçük kalır.
 - **Ses:** WebAudio ile yerleştirme, bağlantı, enerji akışı, batarya, fener açılışı, başarı sesleri sentezlenir; sakin arka plan müziği üretken (generative) olarak kurulur. İsteğe bağlı olarak sonradan CC0 örnek paketleri değerlendirilebilir; bu bir karar gerektirir (§10).
 - **Renk sistemi:** `palette.ts` içinde biyom paletleri (tropikal, orman, buzul, volkanik, antik) ve gündüz/gece paletleri tek yerde tutulur.
 - **Görsel doğrulama:** her aşamada 390×844 (dikey telefon), 844×390 (yatay) ve masaüstü boyutlarında ekran görüntüsü alıp incelerim; okunabilirlik ve ızgara netliği kontrol edilir.
@@ -133,7 +133,7 @@ Takvim tarihi yok; her aşama çıkış koşulu sağlanınca biter. Her aşama s
 | **M2 Ada ve görünüm** | Prosedürel voxel ada, su shader'ı, gündüz/gece paleti, kod ile üretilmiş parça modelleri | Ekran görüntüsünde ada, ızgara ve parçalar net okunuyor; bütçe içinde |
 | **M3 Etkileşim** | Dokunarak seç/yerleştir/döndür/kaldır, hotbar (5 yuva), parça sayımı, HUD, geceyi başlat | Telefonda tarayıcıda karaktersiz tam kurulum yapılabiliyor |
 | **M4 Enerji ve sonuç** | Enerji akışı animasyonu, batarya göstergesi, deniz feneri, gemi geçişi, başarı/hata ekranı ve yeniden deneme | Gündüz → gece → sonuç döngüsü kesintisiz (GDD §11 ölçütleri) |
-| **M5 Kahraman modeller ve cila** | Blender ile fener, gemi, jeneratör, batarya vb.; ses; ilk öğretici akışı; ilerleme kaydı | Dikey dilim (GDD §11) tamamlanma ölçütlerinin hepsi sağlanıyor |
+| **M5 Kahraman modeller ve cila** | Blender ile fener, gemi, jeneratör, batarya vb.; ses; ilk öğretici akışı; ilerleme kaydı; metinler dondurulunca 8 dile çeviri | Dikey dilim (GDD §11) tamamlanma ölçütlerinin hepsi sağlanıyor |
 | **M6 Android** | Capacitor, debug APK, gerçek cihaz performans testi, dokunma ayarı | Telefonda APK akıcı; kalite kademeleri çalışıyor |
 | **Sonrası** | GDD §13.15: Aşama A doğrulama → B ödüllü reklam → C mağaza → D tutundurma → E genişleme | GDD'deki çıkış koşulları |
 
@@ -147,14 +147,28 @@ Takvim tarihi yok; her aşama çıkış koşulu sağlanınca biter. Her aşama s
 - GDD'de olmayan özellik eklenmez; GDD ile çelişen bir ihtiyaç çıkarsa önce sana sorulur.
 - GDD'de planlanıp prototipte doğrulanmamış şeyler "yapıldı" diye sunulmaz.
 
-## 10. Açık sorular ve geçici varsayılanlar
+## 10. Kararlar ve geçici varsayılanlar
 
-Cevap gelene kadar varsayılan geçerlidir; sonradan değiştirmek ucuzdur.
+### Kesinleşen kararlar (2026-12-17)
 
-| Konu | Geçici varsayılan |
+| Konu | Karar |
 |---|---|
-| Ekran yönü | Dikey (telefon, tek el). Yatay ve masaüstü, ızgarayı ortalayarak uyarlanır. |
-| Arayüz dili | Türkçe; `i18n/` baştan hazır. Ek diller (İngilizce, İspanyolca) sonradan. |
+| Ekran yönü | **Dikey** (telefon, tek el). Yatay ve masaüstü, ızgarayı ortalayarak uyarlanır; ayrı yatay arayüz tasarlanmaz. |
+| Arayüz dilleri | Yalnızca **Latin alfabeli** diller: Türkçe, İngilizce, İspanyolca + 5 yaygın dil: Portekizce (Brezilya), Fransızca, Almanca, İtalyanca, Endonezce. Toplam 8. |
+
+Dil çalışma kuralları:
+
+- Geliştirme sırasında yalnızca Türkçe ve İngilizce yazılır; metinler dondurulduktan sonra (M5) diğer 6 dil eklenir. Böylece her metin değişikliğinde 8 dili yeniden çevirmek gerekmez.
+- Arayüz, uzun dillere (özellikle Almanca) göre tasarlanır: sabit genişlikli etiket yok, hotbar ve butonlar taşmaz. Ekran görüntüsü testleri en uzun dille de alınır.
+- Çoğul ve sayı biçimleri `Intl` ile yönetilir; cümleler parçalardan birleştirilmez.
+- Dil, cihaz diline göre otomatik seçilir; ayarlardan değiştirilebilir.
+- Çevirileri ben üretirim; mağazaya çıkmadan önce ana diller (en azından İngilizce ve İspanyolca) anadili konuşan biri tarafından gözden geçirilmelidir.
+- Mağaza sayfası metinleri (ad, açıklama) de aynı dillerde hazırlanır.
+
+### Geçici varsayılanlar (itiraz edilmedikçe geçerli)
+
+| Konu | Varsayılan |
+|---|---|
 | Paket kimliği | `com.valse0.lumaisles` (mağazaya çıkmadan önce kesinleşir; sonradan değişmez) |
 | Müzik/ses | Tamamen prosedürel sentez. CC0 örnek paketi kullanmak istersek ayrıca karar verilir. |
 | Yayın sırası | Önce web (Pages + itch.io), sonra Android |
