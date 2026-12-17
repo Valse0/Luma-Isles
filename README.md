@@ -1,2 +1,30 @@
-# Beaconbound
-A charming 2.5D voxel puzzle adventure where you connect energy systems, power lighthouses, and guide ships safely through the night. Explore unique islands, solve increasingly challenging electrical puzzles, and light the way forward.
+# Luma Isles
+
+**Luma Isles** is a stylized voxel puzzle game about designing small island power networks. The player connects generators, batteries, cables, distributors, switches, and devices to deliver reliable energy before nightfall.
+
+During the night, the system is tested: lighthouses and other required devices must receive enough power for ships to navigate safely.
+
+## Project status
+
+Pre-production / game design phase.
+
+The current source of truth for gameplay decisions is:
+
+- [Game Design Document](docs/GAME_DESIGN.md)
+
+## Core pillars
+
+- **Build, then test:** construct the network during the day and validate it at night.
+- **Understandable systems:** energy flow, storage, demand, and connection failures are communicated clearly.
+- **Touch-first interaction:** select parts from a hotbar and place them on an island grid.
+- **Progressive puzzles:** introduce mechanics gradually and combine them into increasingly demanding island challenges.
+- **Calm presentation:** colorful voxel islands, serene ocean environments, and satisfying energy-flow feedback.
+
+## Design constraints
+
+- No playable character.
+- The player interacts directly with the island from a fixed, elevated isometric camera.
+- The game is a puzzle experience, not a survival or open-world simulation.
+- The first playable milestone is intentionally limited in scope.
+
+See [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md) for the complete design baseline.
