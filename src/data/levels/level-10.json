@@ -1,0 +1,36 @@
+{
+  "id": 10,
+  "biome": "tropical",
+  "size": { "w": 7, "h": 5 },
+  "terrain": [
+    "ooooooo",
+    "ooxoooo",
+    "xooooox",
+    "ooooooo",
+    "oooxooo"
+  ],
+  "fixed": [
+    { "type": "generator", "x": 0, "y": 2, "rot": 0, "output": [4, 4, 4, 2, 2, 2] },
+    { "type": "consumer", "x": 6, "y": 2, "rot": 0, "demand": [1, 1, 1, 3, 3, 3], "required": true, "kind": "lighthouse" },
+    { "type": "consumer", "x": 3, "y": 4, "rot": 0, "demand": 1, "required": true, "kind": "harbor_light" }
+  ],
+  "inventory": {
+    "cable_straight": 4,
+    "cable_corner": 1,
+    "cable_t": 1,
+    "battery": 1,
+    "distributor": 1
+  },
+  "night": { "ticks": 6 },
+  "stars": { "three": 8, "two": 9 },
+  "solution": [
+    { "type": "cable_straight", "x": 1, "y": 2, "rot": 0 },
+    { "type": "distributor", "x": 2, "y": 2, "rot": 0 },
+    { "type": "cable_straight", "x": 3, "y": 2, "rot": 0 },
+    { "type": "cable_t", "x": 4, "y": 2, "rot": 2 },
+    { "type": "cable_straight", "x": 5, "y": 2, "rot": 0 },
+    { "type": "battery", "x": 4, "y": 1, "rot": 3 },
+    { "type": "cable_straight", "x": 2, "y": 3, "rot": 1 },
+    { "type": "cable_corner", "x": 2, "y": 4, "rot": 0 }
+  ]
+}

@@ -66,20 +66,37 @@ tests/         Vitest (simülasyon) + görsel kontrol senaryoları
 
 **Temel ilke:** `core/` hiçbir görsel şeye dokunmaz. Simülasyon sonucu (`NightResult`) bir veridir; render ve UI onu okur. Böylece GDD'nin "aynı yerleşim her zaman aynı sonuç" ölçütü birim testlerle kanıtlanır.
 
-## 4. Enerji simülasyonu (en riskli parça; ilk doğrulanacak şey)
+## 4. Enerji simülasyonu (uygulandı: `src/core`)
 
-GDD §4–5 kuralları şu şekilde uygulanır. Ayrıntılar prototip testleriyle ayarlanır; GDD'deki mekanik tanımlar sabit kalır.
+GDD §4–5 kuralları şu modelle uygulanır. Sayısal değerler veridir ve prototip testleriyle ayarlanır; GDD'deki mekanik tanımlar sabit kalır.
 
-- **Parça:** her hücrede bir tür, yön (0/90/180/270) ve parçaya özel port maskesi (K/D/G/B). Kablo düz = 2 karşıt port, köşe = 2 bitişik port.
-- **Bağlantı:** iki komşu hücre arasında yalnızca *birbirine dönük iki uyumlu port* varsa kenar oluşur. Aksi hâlde enerji geçmez.
-- **Gece = sabit sayıda adım (tick).** Her adımda sırayla: kaynak üretimi → yönlü dağıtım → tüketici talebi → batarya şarj/deşarj. Rastgelelik yok; tüm sıralamalar sabit (hücre sırası: satır, sütun).
-- **Dağıtıcı kuralı (öneri):** gelen enerjiyi bağlı çıkışlara **eşit paylaştırır**; bir çıkışın kapasitesini/ihtiyacını aşan pay, kalan çıkışlara sabit sırayla taşar.
-- **Batarya:** üretim fazlasını kapasitesi kadar saklar; açık kalırsa yalnızca depoladığı kadar verir.
-- **Kablo kapasitesi:** bölüm 26'ya kadar sınırsız; sonra adım başına akış limiti olarak açılır.
-- **Hata nedenleri (enum):** `DISCONNECTED`, `INSUFFICIENT_GENERATION`, `BATTERY_EMPTY`, `CAPACITY_EXCEEDED`, `SWITCH_STATE`. Sonuç ekranı bu nedeni ve ilgili hücreyi gösterir (GDD §7).
-- **Döngülü ağlar:** ilk sürümde izin verilir, ancak her adımda aynı sabit sıralı yayılımla çözülür; sonsuz döngü ve çift sayım testle engellenir.
+**Yapı**
 
-**Kabul testleri (M1):** geçerli bağlantı iletir / geçersiz iletmez; batarya şarj-deşarj tekrarlanabilir; yetersiz üretim doğru tespit edilir; aynı bölüm ve yerleşim 1000 çalıştırmada aynı sonuç; her hata nedeni için en az bir bölüm.
+- **Parça ve port:** her parça bir yöne bakar (0/90/180/270°). Portlar: jeneratör 1 çıkış; tüketici 1 giriş; batarya 1 port (hatta "dokunur"); dağıtıcı 1 giriş + 3 çıkış; düz kablo 2 karşıt port; köşe kablo 2 bitişik port; T kablo 3 port.
+- **Bağlantı:** iki komşu parça yalnızca *birbirine bakan iki portu* varsa bağlanır (GDD §4.3). Aksi hâlde enerji geçmez.
+- **Hat (bus):** birbirine bağlı kablolar ve onlara bağlı cihaz portları tek bir hat oluşturur; hat üzerindeki enerji ortaktır. Dağıtıcı, enerjiyi bir hattan diğerine taşıyan tek yönlü cihazdır. Batarya bir hatta T kabloyla bağlanır.
+- **Enerji birimi tam sayıdır.** Kesirli paylaşım yok; kalan birimler sabit sırayla (satır, sütun; dağıtıcı çıkışları K-D-G-B) verilir. Böylece sonuç hem deterministik hem arayüzde okunaklı olur.
+
+**Gece = N adım (tick).** Üretim ve ihtiyaç sabit bir sayı ya da adım adım bir dizi olabilir (örnek: rüzgâr dinince üretim 0'a düşer; gemi geçerken fener ihtiyacı artar). Batarya bu zaman farkını kapatır; adımlı model olmasaydı batarya anlamsız kalırdı. Bu, GDD'nin açıkça yazmadığı bir yorumdur ve onayına sunulmuştur (GDD §5, değişiklik kaydı 1.2).
+
+**Her adımda**
+
+1. Jeneratörler çıkışını kendi hattına verir.
+2. Hatlar, "besleyen hat önce" sırasıyla işlenir. Bir hattaki talepler (tüketiciler ve dağıtıcı girişleri) enerjiyi **eşit paylaşır**; her talep, alabileceği kadarıyla sınırlıdır, taşan kısım diğerlerine geçer.
+3. Dağıtıcı, aldığını bağlı çıkışlarına aynı kuralla (eşit pay + taşma) böler; her çıkışın payı, o hattın aşağıda emebileceği miktarla sınırlıdır.
+4. Gelen enerji talepten azsa hattaki bataryalar (hız ve şarj sınırı içinde) **yalnızca tüketici ihtiyacını** karşılamak için deşarj olur. Fazlaysa fazla enerji bataryaları doldurur; kalan boşa gider.
+
+**Hata nedenleri** (`FailureReason`): `DISCONNECTED` (hatta jeneratör ya da batarya yok), `BATTERY_EMPTY` (ulaşılabilir bataryalar boş ve üretim yetmiyor), `INSUFFICIENT_GENERATION` (üretim yetmiyor). Her hata hücreyi, adımı ve eksik miktarı taşır. Kablo kapasitesi (`CAPACITY_EXCEEDED`) ve anahtar (`SWITCH_STATE`) hataları, mekanikleri açıldığında (bölüm 26+, 31+) eklenir.
+
+**Döngüler:** dağıtıcı çıkışı kendi girişine geri dönerse o çıkış devre dışı bırakılır ve raporlanır; simülasyon takılmaz.
+
+**Bilinen sınırlar (bilerek kabul edildi, ihtiyaç doğarsa ele alınır)**
+
+- İki dağıtıcı çıkışı aynı hatta dönerse o hattın kapasitesi iki kez sayılır; fazla enerji boşa gidebilir.
+- Aynı hatta tüketici ve dağıtıcı varsa eşit paylaşım ikisi arasında da uygulanır (öncelik yok).
+- Hat içi kablo kapasitesi henüz yok.
+
+**Test durumu (M1):** 58 test. Her bölümün referans çözümü kazanır ve 3 yıldız alır; çözümdeki her parça gereklidir (çıkarılırsa kaybedilir); boş tahta kaybeder; yanlış döndürülmüş kablo iletmez; batarya şarj/deşarj değerleri adım adım doğrulanır; dağıtıcı paylaşımı doğrulanır; üretilenden fazla enerji çıkmaz; aynı bölüm 200 çalıştırmada aynı sonucu verir. Testlerin duyarlılığı, simülasyona kasıtlı hata eklenerek de denenmiştir.
 
 ## 5. Görsel üretim hattı ("hazır asset yok")
 
@@ -128,8 +145,8 @@ Takvim tarihi yok; her aşama çıkış koşulu sağlanınca biter. Her aşama s
 
 | Aşama | İçerik | Çıkış koşulu |
 |---|---|---|
-| **M0 İskelet** | Vite + TS + Three.js, Vitest, Playwright ekran görüntüsü, CI, Pages yayını, boş izometrik sahne | `main`'e push → web bağlantısında sahne açılır; testler yeşil |
-| **M1 Çekirdek simülasyon** | `core/`: ızgara, parçalar, port eşleşme, gece simülasyonu, hata nedenleri, bölüm JSON yükleyici, ilk 10 bölüm verisi | §4 kabul testlerinin tümü yeşil; tüm 10 bölümün en az bir çözümü testle kanıtlı |
+| **M0 İskelet** ✅ | Vite + TS + Three.js, Vitest, Playwright ekran görüntüsü, CI, Pages yayını, boş izometrik sahne | `main`'e push → web bağlantısında sahne açılır; testler yeşil |
+| **M1 Çekirdek simülasyon** ✅ | `core/`: ızgara, parçalar, port eşleşme, gece simülasyonu, hata nedenleri, bölüm JSON yükleyici, ilk 10 bölüm verisi | §4 kabul testlerinin tümü yeşil; tüm 10 bölümün en az bir çözümü testle kanıtlı |
 | **M2 Ada ve görünüm** | Prosedürel voxel ada, su shader'ı, gündüz/gece paleti, kod ile üretilmiş parça modelleri | Ekran görüntüsünde ada, ızgara ve parçalar net okunuyor; bütçe içinde |
 | **M3 Etkileşim** | Dokunarak seç/yerleştir/döndür/kaldır, hotbar (5 yuva), parça sayımı, HUD, geceyi başlat | Telefonda tarayıcıda karaktersiz tam kurulum yapılabiliyor |
 | **M4 Enerji ve sonuç** | Enerji akışı animasyonu, batarya göstergesi, deniz feneri, gemi geçişi, başarı/hata ekranı ve yeniden deneme | Gündüz → gece → sonuç döngüsü kesintisiz (GDD §11 ölçütleri) |

@@ -1,7 +1,7 @@
 # Luma Isles — Game Design Document
 
 **Document status:** Baseline design  
-**Version:** 1.1 (bkz. §15 Değişiklik kaydı)  
+**Version:** 1.2 (bkz. §15 Değişiklik kaydı)  
 **Project phase:** Pre-production  
 **Document language:** Turkish
 
@@ -111,6 +111,8 @@ Enerji sistemi basit, deterministik ve test edilebilir olmalıdır.
 - Dağıtıcıların enerji paylaşım kuralı sabit ve öngörülebilir olmalıdır; rastgele sonuç üretilmemelidir.
 - Bölüm başarısı, önceden tanımlanmış hedef cihazların tamamının gereksinimlerini karşılamasına bağlıdır.
 - Başarısızlık durumunda oyun mümkün olduğunda kopuk bağlantı, yetersiz üretim, boş batarya veya kapasite aşımı gibi anlaşılır bir neden sunar.
+
+**Gece adımları (uygulama yorumu, onay bekliyor):** Gece birkaç adıma (tick) bölünür. Üretim ve tüketim her adım için ayrı tanımlanabilir; örneğin bir kaynağın üretimi gece boyunca düşebilir ya da fener ihtiyacı gemi geçerken artabilir. Batarya bu zaman farkını kapatır. Enerji tam sayı birimlerle hesaplanır.
 
 **Uygulama notu:** Sayısal dengeleme değerleri (üretim, tüketim, depolama ve taşıma kapasiteleri) her bölüm için veri olarak tanımlanmalıdır. Bu değerler prototip testleriyle ayarlanacaktır; tasarım belgesindeki mekanik tanımları sabit tutup sayısal dengeyi test sonuçlarına göre değiştirmek mümkündür.
 
@@ -483,6 +485,7 @@ Bu belge, oyunun mevcut tasarım temelidir.
 
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| 1.2 | 2026-12-17 | §5: gece adımlara bölünür, üretim/tüketim adım bazlı tanımlanabilir (batarya bu sayede anlamlı olur); enerji tam sayı birimlerle hesaplanır. Uygulama yorumu; sahibinin onayına sunuldu. |
 | 1.1 | 2026-12-17 | Platform "Android" yerine "Android ve Web (tek kod tabanı)" oldu. Çalışma zamanı motoru Godot yerine Three.js (TypeScript) olarak değiştirildi; model aktarım formatı GLB. Oyun kuralları, kamera ve karakter kısıtları değişmedi. |
 | 1.0 | — | İlk tasarım tabanı. |
 

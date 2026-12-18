@@ -1,0 +1,26 @@
+{
+  "name": "luma-isles",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Luma Isles: stylized voxel island power-network puzzle (web + Android)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "shot": "node tools/shots/shot.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "playwright-core": "^1.66.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

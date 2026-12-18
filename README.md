@@ -22,6 +22,21 @@ Technical decisions, architecture and the milestone roadmap live in:
 - **Platforms:** Web (GitHub Pages / itch.io) and Android (Capacitor), from a single codebase
 - **Art:** procedural voxel/low-poly generated in code; hero models authored with Blender (Python) and exported as GLB. No third-party asset packs.
 
+## Development
+
+Requires Node 22+.
+
+```bash
+npm install
+npm run dev        # local dev server
+npm test           # simulation and level tests
+npm run typecheck
+npm run build      # production web build in dist/
+npm run shot       # headless-Chrome screenshots (see tools/shots/shot.mjs)
+```
+
+Code layout: `src/core` is pure TypeScript (grid, pieces, energy simulation) with no DOM or Three.js; `src/data/levels` holds level JSON; `src/main.ts` is the Three.js scene.
+
 ## Core pillars
 
 - **Build, then test:** construct the network during the day and validate it at night.

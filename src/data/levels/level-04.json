@@ -1,0 +1,29 @@
+{
+  "id": 4,
+  "biome": "tropical",
+  "size": { "w": 6, "h": 5 },
+  "terrain": [
+    "xooooo",
+    "oooooo",
+    "oooooo",
+    "oooooo",
+    "ooooox"
+  ],
+  "fixed": [
+    { "type": "generator", "x": 0, "y": 0, "rot": 0, "output": 3 },
+    { "type": "consumer", "x": 5, "y": 4, "rot": 0, "demand": 3, "required": true, "kind": "lighthouse" }
+  ],
+  "inventory": { "cable_straight": 9, "cable_corner": 4 },
+  "night": { "ticks": 4 },
+  "stars": { "three": 8, "two": 10 },
+  "solution": [
+    { "type": "cable_straight", "x": 1, "y": 0, "rot": 0 },
+    { "type": "cable_straight", "x": 2, "y": 0, "rot": 0 },
+    { "type": "cable_straight", "x": 3, "y": 0, "rot": 0 },
+    { "type": "cable_corner", "x": 4, "y": 0, "rot": 2 },
+    { "type": "cable_straight", "x": 4, "y": 1, "rot": 1 },
+    { "type": "cable_straight", "x": 4, "y": 2, "rot": 1 },
+    { "type": "cable_straight", "x": 4, "y": 3, "rot": 1 },
+    { "type": "cable_corner", "x": 4, "y": 4, "rot": 0 }
+  ]
+}

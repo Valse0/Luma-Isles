@@ -1,0 +1,23 @@
+{
+  "id": 6,
+  "biome": "forest",
+  "size": { "w": 5, "h": 3 },
+  "terrain": [
+    ".ooo.",
+    "xooox",
+    ".ooo."
+  ],
+  "fixed": [
+    { "type": "generator", "x": 0, "y": 1, "rot": 0, "output": [3, 3, 0, 0, 0] },
+    { "type": "consumer", "x": 4, "y": 1, "rot": 0, "demand": [0, 0, 2, 2, 2], "required": true, "kind": "lighthouse" }
+  ],
+  "inventory": { "cable_straight": 2, "cable_t": 1, "battery": 1 },
+  "night": { "ticks": 5 },
+  "stars": { "three": 4, "two": 4 },
+  "solution": [
+    { "type": "cable_straight", "x": 1, "y": 1, "rot": 0 },
+    { "type": "cable_t", "x": 2, "y": 1, "rot": 0 },
+    { "type": "cable_straight", "x": 3, "y": 1, "rot": 0 },
+    { "type": "battery", "x": 2, "y": 2, "rot": 1 }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": 8,
+  "biome": "volcanic",
+  "size": { "w": 7, "h": 5 },
+  "terrain": [
+    "oooxooo",
+    "ooooooo",
+    "xooooox",
+    "ooooooo",
+    ".ooooo."
+  ],
+  "fixed": [
+    { "type": "generator", "x": 0, "y": 2, "rot": 0, "output": 3 },
+    { "type": "consumer", "x": 6, "y": 2, "rot": 0, "demand": 2, "required": true, "kind": "lighthouse" },
+    { "type": "consumer", "x": 3, "y": 0, "rot": 0, "demand": 1, "required": true, "kind": "buoy" }
+  ],
+  "inventory": { "cable_straight": 5, "cable_corner": 1, "distributor": 1 },
+  "night": { "ticks": 4 },
+  "stars": { "three": 7, "two": 7 },
+  "solution": [
+    { "type": "cable_straight", "x": 1, "y": 2, "rot": 0 },
+    { "type": "distributor", "x": 2, "y": 2, "rot": 0 },
+    { "type": "cable_straight", "x": 3, "y": 2, "rot": 0 },
+    { "type": "cable_straight", "x": 4, "y": 2, "rot": 0 },
+    { "type": "cable_straight", "x": 5, "y": 2, "rot": 0 },
+    { "type": "cable_straight", "x": 2, "y": 1, "rot": 1 },
+    { "type": "cable_corner", "x": 2, "y": 0, "rot": 1 }
+  ]
+}
