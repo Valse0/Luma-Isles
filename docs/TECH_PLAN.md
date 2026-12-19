@@ -51,10 +51,12 @@ src/
   data/
     levels/    Bölümler JSON olarak (ızgara, arazi, sabit parçalar, hotbar, hedefler, yıldız eşikleri)
     balance.ts Sayısal denge değerleri (GDD §5 uygulama notu)
-  render/      Three.js: sabit ortografik kamera, ada üretimi, su/enerji shader'ları, gün-gece
-  ui/          DOM/CSS: hotbar, HUD, sonuç ekranı, hata açıklamaları
-  input/       Pointer Events (dokunma öncelikli; masaüstünde fare aynı kodla)
-  audio/       WebAudio prosedürel SFX ve müzik
+  game/        DOM'suz oyun mantığı: Session (seç/yerleştir/döndür/sil/geceyi çalıştır),
+               Progress (ilerleme + ayarlar, localStorage), computeFlow (enerji akış yönü, sadece görsel)
+  render/      Three.js: sabit ortografik izometrik kamera, ada (örneklenmiş döşeme/dekor/adacıklar),
+               su+gökyüzü shader'ı, parça modelleri (koddan), enerji darbeleri, tekne ve martı
+  ui/          DOM/CSS: menü, hotbar, tahmin grafiği, etiketler, gece çubuğu, sonuç kartı; dokunma/fare girişi app.ts'te
+  audio/       WebAudio prosedürel SFX (müzik M5'te)
   i18n/        Anahtar tabanlı metin tabloları, 8 dil (bkz. §10); metin hiçbir zaman görsele gömülmez
   platform/    web / android soyutlaması: depolama, analitik, reklam, satın alma (ilk sürümde boş uygulamalar)
 tools/
@@ -118,9 +120,9 @@ Diğer içerik:
 | Kalem | Hedef |
 |---|---|
 | Kare hızı | 60 fps orta segment, en az 30 fps alt segment |
-| Çizim çağrısı | < 60 |
-| Sahne üçgen sayısı | < 60 bin |
-| Gerçek zamanlı gölge | Kapalı (pişirilmiş AO) |
+| Çizim çağrısı | < 150 (döşemeler ve dekor örneklenmiş; kablo başına 4 küçük mesh) |
+| Sahne üçgen sayısı | < 120 bin |
+| Gerçek zamanlı gölge | Açık (tek ışık, 2048 harita); kare süresi 26 fps altında kalırsa otomatik kapanır, sonra çözünürlük düşer |
 | `devicePixelRatio` | En çok 2 (alt kademede 1.5) |
 | Toplam indirme | Hedef 1–3 MB (sıkıştırılmış) |
 | Kalite kademeleri | Yüksek / Orta / Düşük; ilk açılışta kare süresine göre otomatik |
@@ -147,9 +149,9 @@ Takvim tarihi yok; her aşama çıkış koşulu sağlanınca biter. Her aşama s
 |---|---|---|
 | **M0 İskelet** ✅ | Vite + TS + Three.js, Vitest, Playwright ekran görüntüsü, CI, Pages yayını, boş izometrik sahne | `main`'e push → web bağlantısında sahne açılır; testler yeşil |
 | **M1 Çekirdek simülasyon** ✅ | `core/`: ızgara, parçalar, port eşleşme, gece simülasyonu, hata nedenleri, bölüm JSON yükleyici, ilk 10 bölüm verisi | §4 kabul testlerinin tümü yeşil; tüm 10 bölümün en az bir çözümü testle kanıtlı |
-| **M2 Ada ve görünüm** | Prosedürel voxel ada, su shader'ı, gündüz/gece paleti, kod ile üretilmiş parça modelleri | Ekran görüntüsünde ada, ızgara ve parçalar net okunuyor; bütçe içinde |
-| **M3 Etkileşim** | Dokunarak seç/yerleştir/döndür/kaldır, hotbar (5 yuva), parça sayımı, HUD, geceyi başlat | Telefonda tarayıcıda karaktersiz tam kurulum yapılabiliyor |
-| **M4 Enerji ve sonuç** | Enerji akışı animasyonu, batarya göstergesi, deniz feneri, gemi geçişi, başarı/hata ekranı ve yeniden deneme | Gündüz → gece → sonuç döngüsü kesintisiz (GDD §11 ölçütleri) |
+| **M2 Ada ve görünüm** ✅ | Prosedürel voxel ada, su/gökyüzü shader'ı, gündüz/gece paleti, kod ile üretilmiş parça modelleri | Ekran görüntüsünde ada, ızgara ve parçalar net okunuyor; bütçe içinde |
+| **M3 Etkileşim** ✅ | Dokunarak seç/yerleştir/döndür/kaldır, hotbar, parça sayımı, HUD, geceyi başlat | Telefonda tarayıcıda tam kurulum yapılabiliyor (uçtan uca testle kanıtlı: `npm run e2e`) |
+| **M4 Enerji ve sonuç** ✅ | Enerji akışı animasyonu, batarya göstergesi, deniz feneri ışığı, başarı/hata ekranı ve yeniden deneme | Gündüz → gece → sonuç döngüsü kesintisiz; 10 bölüm arayüzden çözülüyor |
 | **M5 Kahraman modeller ve cila** | Blender ile fener, gemi, jeneratör, batarya vb.; ses; ilk öğretici akışı; ilerleme kaydı; metinler dondurulunca 8 dile çeviri | Dikey dilim (GDD §11) tamamlanma ölçütlerinin hepsi sağlanıyor |
 | **M6 Android** | Capacitor, debug APK, gerçek cihaz performans testi, dokunma ayarı | Telefonda APK akıcı; kalite kademeleri çalışıyor |
 | **Sonrası** | GDD §13.15: Aşama A doğrulama → B ödüllü reklam → C mağaza → D tutundurma → E genişleme | GDD'deki çıkış koşulları |

@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "shot": "node tools/shots/shot.mjs"
+    "shot": "node tools/shots/shot.mjs",
+    "e2e": "node tools/shots/e2e.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"

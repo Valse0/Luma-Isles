@@ -40,9 +40,9 @@ try {
     page.on('pageerror', (e) => errors.push(String(e)));
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     for (const level of levels) {
-      await page.goto(`${base}?level=${level}`);
+      await page.goto(level === 'menu' ? `${base}?${(process.env.QUERY ?? '').replace(/^&/, '')}` : `${base}?level=${level}${process.env.QUERY ?? ''}`);
       await page.waitForFunction(() => window.__lumaReady === true, null, { timeout: 30000 });
-      const file = `${outDir}/level-${level}-${size}.png`;
+      const file = `${outDir}/${process.env.PREFIX ?? 'level'}-${level}-${size}.png`;
       await page.screenshot({ path: file });
       console.log(file);
     }

@@ -33,9 +33,12 @@ npm test           # simulation and level tests
 npm run typecheck
 npm run build      # production web build in dist/
 npm run shot       # headless-Chrome screenshots (see tools/shots/shot.mjs)
+npm run e2e        # plays all 10 levels through the real UI with touch taps (needs a build first)
 ```
 
-Code layout: `src/core` is pure TypeScript (grid, pieces, energy simulation) with no DOM or Three.js; `src/data/levels` holds level JSON; `src/main.ts` is the Three.js scene.
+Code layout: `src/core` is pure TypeScript (grid, pieces, energy simulation) with no DOM or Three.js; `src/data/levels` holds level JSON; `src/game` is the DOM-free player logic (tap rules, progress, energy-flow directions); `src/render` is the Three.js scene; `src/ui` is the menu, HUD and input; `src/i18n` holds the text tables.
+
+URL options for testing: `?level=N` jumps into a level, `?unlock=all` opens every level, `?lang=tr|en`, `?quality=high|low|auto`.
 
 ## Core pillars
 
