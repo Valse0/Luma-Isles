@@ -486,7 +486,7 @@ Bu belge, oyunun mevcut tasarım temelidir.
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
 | 1.2.1 | 2026-12-19 | Kural değişikliği yok. Görsel yön netleşti: pastel gökyüzü-deniz, köpük halkalı ada, parlayan kanal kablolar, yüzen adacıklar, tekne ve martı; yatay telefonda kontroller sağ sütuna geçer. İlk 10 ada arayüzden oynanıp doğrulandı. |
-| 1.2 | 2026-12-17 | §5: gece adımlara bölünür, üretim/tüketim adım bazlı tanımlanabilir (batarya bu sayede anlamlı olur); enerji tam sayı birimlerle hesaplanır. Uygulama yorumu; sahibinin onayına sunuldu. |
+| 1.2 | 2026-12-17 | §5: gece adımlara bölünür, üretim/tüketim adım bazlı tanımlanabilir (batarya bu sayede anlamlı olur); enerji tam sayı birimlerle hesaplanır. Uygulama yorumu; sahibi bu mesaji yazarak onayladi imza: Ali. |
 | 1.1 | 2026-12-17 | Platform "Android" yerine "Android ve Web (tek kod tabanı)" oldu. Çalışma zamanı motoru Godot yerine Three.js (TypeScript) olarak değiştirildi; model aktarım formatı GLB. Oyun kuralları, kamera ve karakter kısıtları değişmedi. |
 | 1.0 | — | İlk tasarım tabanı. |
 
